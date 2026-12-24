@@ -187,7 +187,8 @@ export async function postIntuneAi(req: Request, res: Response) {
   }
 
   const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-  const model = process.env.OPENAI_MODEL ?? 'gpt-4.1-mini';
+  // gpt-4.1-mini is retired in the OpenAI API on 2027-01-14; gpt-6-luna is its listed replacement.
+  const model = process.env.OPENAI_MODEL ?? 'gpt-6-luna';
 
   try {
     const rsp = await client.responses.create({
